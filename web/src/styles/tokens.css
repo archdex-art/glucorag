@@ -1,0 +1,192 @@
+/* Tokens: light by default, dark follows prefers-color-scheme. */
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/source-serif-4-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/source-serif-4-latin-ext.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+2020, U+20A0-20AB;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/jetbrains-mono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+2020, U+20A0-20AB;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Neutrals and shell */
+  --ground: #faf8f4;
+  --paper: #fffdfa;
+  --wash: #f2eee7;
+  --rail: #f2eee7;
+  --line: #e0d9ce;
+  --line-strong: #bdb4a7;
+  --ink: #1a242b;
+  --ink-2: #555e62;
+  --action: #285c83;
+  /* Text on a filled --action surface. */
+  --on-action: #ffffff;
+
+  /* Percentile blues (AGP ribbons) */
+  --p-outer: #d6e4f4;
+  --p-mid: #afcaea;
+  --p-inner: #5b8fcb;
+  --p-median: #102c46;
+
+  /* Consensus zones: fill (segments, bars), text (on paper), tint (chart bands) */
+  --zone-very-low-fill: #8e1b1b;
+  --zone-very-low-text: #7a1616;
+  --zone-very-low-tint: #f7e3e3;
+  --zone-low-fill: #d7372a;
+  --zone-low-text: #b3261e;
+  --zone-low-tint: #fceae7;
+  --zone-target-fill: #3c9a55;
+  --zone-target-text: #1e6b35;
+  --zone-target-tint: #e9f5ec;
+  --zone-high-fill: #f0c232;
+  --zone-high-text: #7a5900;
+  --zone-high-tint: #fdf5d7;
+  --zone-very-high-fill: #e8772e;
+  --zone-very-high-text: #9e430e;
+  --zone-very-high-tint: #fceade;
+
+  /* Text on a filled zone chip (Urgent): low fill takes paper, high fill takes ink. */
+  --on-low-fill: #ffffff;
+  --on-high-fill: #0e2742;
+
+  /* Shape, depth, motion */
+  --radius: 3px;
+  --radius-sheet: 4px;
+  --shadow-sheet: none;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 180ms;
+
+  /* Type scale (rem) */
+  --fs-caption: 0.75rem;
+  --fs-meta: 0.8125rem;
+  --fs-row: 0.875rem;
+  --fs-body: 1rem;
+  --fs-h2: 1.25rem;
+  --fs-h1: 2rem;
+  --fs-readout: 2rem;
+  --fs-now: 2.75rem;
+
+  --rail-width: 240px;
+  --tabbar-height: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0b0f13;
+    --paper: #10161b;
+    --wash: #171e24;
+    --rail: #0e1318;
+    --line: #2b353d;
+    --line-strong: #53616a;
+    --ink: #e8edf2;
+    --ink-2: #a4afb6;
+    --action: #95bde1;
+    --on-action: #0b0f13;
+
+    --p-outer: #1c324c;
+    --p-mid: #284a72;
+    --p-inner: #4f86c8;
+    --p-median: #e6edf5;
+
+    --zone-very-low-fill: #e0605c;
+    --zone-very-low-text: #ff9a94;
+    /* Dark tints sit close to --paper: in dark mode a saturated tint across a whole plot
+       reads as colour blocks and buries the trace. Identity is carried by the -fill. */
+    --zone-very-low-tint: #271d29;
+    --zone-low-fill: #f07a6e;
+    --zone-low-text: #ffa49b;
+    --zone-low-tint: #29202b;
+    --zone-target-fill: #5cc27a;
+    --zone-target-text: #8fdca6;
+    --zone-target-tint: #132a2f;
+    --zone-high-fill: #e8c24a;
+    --zone-high-text: #f2d27a;
+    --zone-high-tint: #252823;
+    --zone-very-high-fill: #f09a5a;
+    --zone-very-high-text: #ffb988;
+    --zone-very-high-tint: #272324;
+
+    --on-low-fill: #0b1625;
+    --on-high-fill: #0b1625;
+
+    --shadow-sheet: none;
+  }
+}
+
+/* Browser surfaces */
+
+::selection {
+  background: var(--p-mid);
+  color: var(--ink);
+}
+
+html {
+  scrollbar-color: var(--line-strong) transparent;
+  caret-color: var(--action);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--action);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible,
+.prose a {
+  text-decoration: underline;
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

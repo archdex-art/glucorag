@@ -1,0 +1,195 @@
+{
+  "version": "shanghai-v1",
+  "created_at": "2026-10-05T09:38:24.221932Z",
+  "dataset": "shanghai",
+  "interval_min": 15,
+  "lookback_min": 120,
+  "horizon_min": 60,
+  "quantiles": [
+    0.02,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.98
+  ],
+  "d_model": 64,
+  "num_heads": 4,
+  "dropout": 0.1,
+  "use_static": true,
+  "use_decoder": true,
+  "static_encoder": {
+    "features": [
+      "gender",
+      "age",
+      "bmi",
+      "diabetes_type"
+    ],
+    "stats": {
+      "age": {
+        "mu": 60.136,
+        "sigma": 13.492720407686509
+      },
+      "bmi": {
+        "mu": 23.72200959380146,
+        "sigma": 3.4541510715226798
+      }
+    }
+  },
+  "glucose_norm": {
+    "mu": 147.07610957906238,
+    "sigma": 56.52338533003538
+  },
+  "data_hash": "14d37144be8e3498",
+  "train_config": {
+    "dataset": "shanghai",
+    "data_root": "data/raw/shanghai",
+    "ohio_profiles": null,
+    "models_dir": "models",
+    "version": "shanghai-v1",
+    "epochs": 200,
+    "patience": 20,
+    "batch_size": 256,
+    "lr": 0.001,
+    "d_model": 64,
+    "heads": 4,
+    "dropout": 0.1,
+    "max_gap_min": 60,
+    "seed": 0,
+    "device": "auto",
+    "no_static": false,
+    "no_decoder": false,
+    "epochs_run": 47,
+    "best_val_loss": 0.34252882298900583
+  },
+  "metrics": {
+    "test": {
+      "evaluated_at": "2026-10-05T09:59:06.381293+00:00",
+      "report": "reports/shanghai-v1/report.md",
+      "summary": {
+        "30": {
+          "RMSE": {
+            "mean": 12.036785292945112,
+            "std": 3.0241745469146792
+          },
+          "MAE": {
+            "mean": 8.707000688266762,
+            "std": 2.367472507295997
+          },
+          "MAPE": {
+            "mean": 6.87460278179415,
+            "std": 2.2986834258964133
+          },
+          "gRMSE": {
+            "mean": 13.073543928242241,
+            "std": 3.895077600796023
+          }
+        },
+        "60": {
+          "RMSE": {
+            "mean": 21.2146329261741,
+            "std": 6.014397028052074
+          },
+          "MAE": {
+            "mean": 15.314893876817854,
+            "std": 4.7988615079212
+          },
+          "MAPE": {
+            "mean": 12.123010023166843,
+            "std": 5.059135376662701
+          },
+          "gRMSE": {
+            "mean": 23.82770337498149,
+            "std": 8.110295959209568
+          }
+        }
+      },
+      "significance": {
+        "30": {
+          "reference": "EPS-TFT",
+          "comparator": "LSTM",
+          "metric": "RMSE",
+          "n": 112,
+          "mean_difference": 0.02113417106466941,
+          "shapiro_w": 0.8684919505016968,
+          "shapiro_p": 1.5537508976093387e-8,
+          "differences_normal": false,
+          "t_statistic": 0.1692846827334327,
+          "t_p": 0.8658808420969449,
+          "wilcoxon_p": 0.23622466272403386,
+          "alpha": 0.05,
+          "significant": false
+        },
+        "60": {
+          "reference": "EPS-TFT",
+          "comparator": "LSTM",
+          "metric": "RMSE",
+          "n": 112,
+          "mean_difference": -0.295828081808771,
+          "shapiro_w": 0.8611210814690954,
+          "shapiro_p": 7.702287018946192e-9,
+          "differences_normal": false,
+          "t_statistic": -0.924929632680162,
+          "t_p": 0.3570089680854324,
+          "wilcoxon_p": 0.009211440225966578,
+          "alpha": 0.05,
+          "significant": false
+        }
+      }
+    },
+    "cross_individual_cv": {
+      "n_folds": 5,
+      "seed": 0,
+      "mean_of_fold_means": {
+        "30": 14.048456436461668,
+        "60": 26.09277231360515
+      },
+      "pooled": {
+        "30": {
+          "RMSE": {
+            "mean": 14.049408722685286,
+            "std": 2.772859258232873
+          },
+          "MAE": {
+            "mean": 10.121019212359416,
+            "std": 2.0917140831018766
+          },
+          "MAPE": {
+            "mean": 7.477391561948034,
+            "std": 2.0890887289398226
+          },
+          "gRMSE": {
+            "mean": 15.766847706953795,
+            "std": 3.786321210159198
+          }
+        },
+        "60": {
+          "RMSE": {
+            "mean": 26.09892450110727,
+            "std": 5.564099612936985
+          },
+          "MAE": {
+            "mean": 18.730807725086816,
+            "std": 4.383312735073476
+          },
+          "MAPE": {
+            "mean": 13.711102577589926,
+            "std": 4.752586595542002
+          },
+          "gRMSE": {
+            "mean": 30.824635703638645,
+            "std": 8.318499009611271
+          }
+        }
+      },
+      "train_config": {
+        "epochs": 200,
+        "patience": 20,
+        "lr": 0.001,
+        "batch_size": 256
+      }
+    }
+  },
+  "weights_sha256": "2190515a09864cd4a83d6e8a6d5f2b08812e5f72151831de4f6b2ad30830b9e2"
+}
