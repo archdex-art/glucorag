@@ -1,4 +1,4 @@
-package org.glucorag.inference
+package org.glucorag.app.forecast
 
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment

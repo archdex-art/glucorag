@@ -16,7 +16,6 @@ android {
         targetSdk = 36
         versionCode = 2
         versionName = "0.2.0"
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     signingConfigs {
@@ -51,7 +50,6 @@ android {
 
 dependencies {
     implementation(project(":shared"))
-    implementation(project(":inference"))
 
     implementation(platform(libs.compose.bom))
     implementation(libs.androidx.activity.compose)

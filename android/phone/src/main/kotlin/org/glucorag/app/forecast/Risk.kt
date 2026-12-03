@@ -1,4 +1,4 @@
-package org.glucorag.inference
+package org.glucorag.app.forecast
 
 import kotlinx.serialization.Serializable
 import org.glucorag.shared.HIGH_THRESHOLD_MG_DL

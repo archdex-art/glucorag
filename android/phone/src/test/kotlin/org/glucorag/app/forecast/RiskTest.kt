@@ -1,4 +1,4 @@
-package org.glucorag.inference
+package org.glucorag.app.forecast
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

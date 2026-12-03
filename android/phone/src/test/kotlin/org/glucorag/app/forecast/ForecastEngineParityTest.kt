@@ -1,4 +1,4 @@
-package org.glucorag.inference
+package org.glucorag.app.forecast
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

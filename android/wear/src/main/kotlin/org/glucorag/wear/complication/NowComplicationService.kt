@@ -36,16 +36,15 @@ internal fun nowData(type: ComplicationType, s: Snapshot?, nowMs: Long, tap: Pen
     val now = s?.now
     if (s == null || now == null) {
         return when (type) {
-            ComplicationType.SHORT_TEXT -> ShortTextComplicationData.Builder(plain("--"), plain(if (s?.simulated == true) "Simulation: no reading" else "No glucose reading"))
-                .setTitle(plain(if (s?.simulated == true) "SIM" else ""))
+            ComplicationType.SHORT_TEXT -> ShortTextComplicationData.Builder(plain("--"), plain("No glucose reading"))
                 .setTapAction(tap).build()
-            ComplicationType.LONG_TEXT -> LongTextComplicationData.Builder(plain(if (s?.simulated == true) "Simulation: no reading" else "No reading"), plain("No glucose reading"))
+            ComplicationType.LONG_TEXT -> LongTextComplicationData.Builder(plain("No reading"), plain("No glucose reading"))
                 .setTapAction(tap).build()
             ComplicationType.RANGED_VALUE -> NoDataComplicationData()
             else -> null
         }
     }
-    val description = plain((if (s.simulated) "Simulation. " else "") + nowLongText(s, nowMs))
+    val description = plain(nowLongText(s, nowMs))
     return when (type) {
         ComplicationType.SHORT_TEXT -> {
             val age = TimeDifferenceComplicationText.Builder(
@@ -53,7 +52,7 @@ internal fun nowData(type: ComplicationType, s: Snapshot?, nowMs: Long, tap: Pen
                 CountUpTimeReference(Instant.ofEpochMilli(now.t)),
             ).setMinimumTimeUnit(TimeUnit.MINUTES).build()
             ShortTextComplicationData.Builder(plain(nowShortText(s)), description)
-                .setTitle(if (s.simulated) plain("SIM") else age)
+                .setTitle(age)
                 .setTapAction(tap)
                 .build()
         }
@@ -62,7 +61,6 @@ internal fun nowData(type: ComplicationType, s: Snapshot?, nowMs: Long, tap: Pen
             .build()
         ComplicationType.RANGED_VALUE -> RangedValueComplicationData.Builder(rangedFraction(now.mgdl), 0f, 1f, description)
             .setText(plain(formatGlucose(now.mgdl, s.unit)))
-            .setTitle(plain(if (s.simulated) "SIM" else ""))
             .setTapAction(tap)
             .build()
         else -> null

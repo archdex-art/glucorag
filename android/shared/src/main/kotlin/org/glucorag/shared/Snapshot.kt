@@ -21,9 +21,6 @@ data class Snapshot(
     val risk: Risk?,
     val server: Server,
     val written: Long,
-    /** True only for explicitly simulated watch sessions. Never inferred from glucose values. */
-    val simulated: Boolean = false,
-    val compute: String? = null,
 )
 
 /** The latest reading; [rate] in mg/dL per minute, [from] the source app. */

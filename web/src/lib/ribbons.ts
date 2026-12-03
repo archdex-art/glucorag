@@ -14,10 +14,10 @@ export const QUANTILE_RIBBONS: RibbonNames = {
   median: 'Median forecast',
 };
 
-/** Nominal model quantiles; labels must not imply calibrated outcome probabilities. */
+/** People read how many outcomes in 100 each band holds. */
 export const PERSON_RIBBONS: RibbonNames = {
-  outer: 'Outer range (q0.02–q0.98)',
-  mid: 'Middle range (q0.10–q0.90)',
-  inner: 'Inner range (q0.25–q0.75)',
-  median: 'Median estimate',
+  outer: '96 in 100',
+  mid: '80 in 100',
+  inner: '50 in 100',
+  median: 'Middle of the forecast',
 };

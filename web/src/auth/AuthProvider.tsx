@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { ApiClient } from '../api/client';
 import { SESSION_ENDED, UnauthorizedError } from '../api/errors';
 import type { Account } from '../api/types';
-import { selectWorkspace } from '../lib/workspace';
+import { forgetSource } from '../lib/source';
 import { AuthContext, type AuthState } from './context';
 
 type Boot = { account: Account | null } | { error: unknown };
@@ -74,7 +74,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const start = useCallback(
     (next: Account) => {
-      selectWorkspace('personal');
       queryClient.clear();
       setNotice(null);
       setSignedOutPath(null);
@@ -97,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(
     (message?: string, landing = '/welcome') => {
       queryClient.clear();
-      selectWorkspace('personal');
+      forgetSource();
       setAccount(null);
       setNotice(message ?? null);
       setSignedOutPath(landing);

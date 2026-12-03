@@ -1,6 +1,6 @@
-"""Export a model artifact to ONNX for phone and watch, with preprocessing metadata.
+"""Export a model artifact to ONNX for the phone, with the metadata its preprocessing needs.
 
-``glucorag-export-onnx --model models/shanghai-v1 --out android/inference/src/main/assets/model/``
+``glucorag-export-onnx --model models/shanghai-v1 --out android/phone/src/main/assets/model/``
 writes:
 
 * ``model.onnx`` – the whole EPS-TFT, static covariate encoder included. Inputs ``static``

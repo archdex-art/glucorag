@@ -1,10 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { FileUp, PencilLine, QrCode, Smartphone, Sparkles } from 'lucide-react';
 import { useId, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ME_KEY } from '../api/hooks';
 import { errorMessage } from '../api/errors';
-import { useApi } from '../auth/context';
-import { openWorkspace } from '../lib/workspace';
+import { useAccount, useApi } from '../auth/context';
+import { rememberSource } from '../lib/source';
 import { PairingPanel } from './PairingPanel';
 import { ICON } from './icon';
 import { usePhonePairing } from './usePhonePairing';
@@ -57,21 +58,23 @@ export function PhoneChoice({ headingLevel = 2 }: { headingLevel?: Level }) {
   );
 }
 
-/** Opens an isolated synthetic dataset, leaving personal readings untouched. */
+/** Loads the bundled 48-hour trace, then opens Today. Only for an account without readings. */
 export function SampleDataButton({ className = 'button' }: { className?: string }) {
   const api = useApi();
+  const account = useAccount();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [scenario, setScenario] = useState<'steady' | 'meal' | 'overnight_low'>('steady');
 
   async function loadSample() {
     setBusy(true);
     setError(null);
     try {
-      await api.loadSample(scenario);
-      queryClient.clear();
-      openWorkspace('demo');
+      const result = await api.loadSample();
+      rememberSource(account.email, 'sample', result.last);
+      await queryClient.invalidateQueries({ queryKey: [ME_KEY] });
+      navigate('/');
     } catch (err) {
       setError(errorMessage(err));
       setBusy(false);
@@ -80,18 +83,9 @@ export function SampleDataButton({ className = 'button' }: { className?: string 
 
   return (
     <>
-      <label className="demo-scenario">
-        Demo scenario
-        <select value={scenario} disabled={busy} onChange={(e) => setScenario(e.target.value as typeof scenario)}>
-          <option value="steady">Steady day</option>
-          <option value="meal">After-meal rise</option>
-          <option value="overnight_low">Overnight low</option>
-        </select>
-      </label>
-      <p className="muted">Loading a scenario replaces any existing demo readings and notes. Personal data is kept.</p>
       <button type="button" className={className} disabled={busy} onClick={() => void loadSample()}>
         <Sparkles {...ICON} />
-        {busy ? 'Loading demo scenario' : 'Load demo scenario'}
+        {busy ? 'Loading sample data' : 'Try sample data'}
       </button>
       {error ? (
         <p className="form-error" role="alert">
@@ -130,7 +124,7 @@ export function AddDataChoices({ headingLevel = 2 }: { headingLevel?: Level }) {
           </li>
           <li>
             <SampleDataButton />
-            <p>A separate 48-hour synthetic example, not your glucose. Your personal readings stay unchanged.</p>
+            <p>48 hours from one person, ending now. Delete them any time in Settings.</p>
           </li>
         </ul>
       </section>
