@@ -191,8 +191,10 @@ Live mentor demo: https://glucorag-mentor-demo.onrender.com/ui/
 Phone installer: https://glucorag-mentor-demo.onrender.com/download/phone.apk
 Wear OS installer: https://glucorag-mentor-demo.onrender.com/download/watch.apk
 Render service `srv-dc600p56e07s73cberfg` uses the isolated
-`deploy/render-demo-20261129` branch (deployment commit `96f60f6`), with automatic deploys disabled.
-Verified public signup, profile setup, sample-data forecasting, health and APK checksums.
+`deploy/render-demo-20261129` branch (deployment commit `20471cb`), with automatic deploys disabled.
+The December 4 update includes recorded low/high alerts and plain-language sensitivity settings.
+Verified live signup, profile setup, synthetic overnight-low and meal-rise alerts, settings,
+health and both APK checksums. Deploy ID: `dep-dc9ae7u7bikc73a83qfg`.
 
 ## Phone and watch (Wear OS)
 The **phone app** receives readings live from Juggluco or xDrip+ and computes forecasts and alerts
