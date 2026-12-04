@@ -1,0 +1,11 @@
+.git
+**/__pycache__/
+**/*.py[cod]
+**/node_modules/
+web/screenshots/
+web/*.tsbuildinfo
+glucorag/api/static/
+**/.env
+**/.env.*
+**/*.sqlite*
+**/*.db
